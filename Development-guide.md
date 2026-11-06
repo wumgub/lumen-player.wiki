@@ -36,7 +36,7 @@ crates/
   lumen-playback/      mpv/ (FFI), player.rs, queue.rs, analyzer.rs
   lumen-discord/       Rich Presence over Discord's local socket
 packaging/             the Windows installer script and the Linux .desktop file
-scripts/bundle-macos.sh  builds a self-contained Lumen.app
+scripts/              bundle-macos.sh (a self-contained Lumen.app), screenshots.sh
 build/                 icons and the Discord asset
 docs/screenshots/      the README images
 ```
@@ -62,6 +62,14 @@ speakers), the app takes a few flags:
 | `--screenshot <png> --frames <n>` | draw n frames, save a screenshot, quit |
 
 The screenshot flags are how the UI gets checked without clicking through it by hand.
+
+### README screenshots
+
+`scripts/screenshots.sh` (macOS, needs ffmpeg) retakes the three images in
+`docs/screenshots/`. It makes up a small library (generated tones, tagged, with gradient
+covers), scans it into a throwaway database with the `scan_folder` example in
+`lumen-core`, and screenshots the app in a few themes. Edit the `ALBUMS` list or the `shot`
+lines to change what's shown.
 
 ## The database
 
