@@ -71,6 +71,10 @@ covers), scans it into a throwaway database with the `scan_folder` example in
 `lumen-core`, and screenshots the app in a few themes. Edit the `ALBUMS` list or the `shot`
 lines to change what's shown.
 
+`scripts/screenshots.sh <library.db>` uses a real library instead. It works on a copy, leaves
+out every song without a cover, and shows the three biggest albums. The current README
+images were taken this way.
+
 ## The database
 
 One SQLite file, `library.db`, in the data folder (see
