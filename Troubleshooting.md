@@ -101,7 +101,7 @@ Go down this list:
 1. The **desktop** Discord app is running and signed in (not the browser version).
 2. Your status isn't **Invisible**.
 3. **User Settings → Activity Privacy → Share your detected activities** is on.
-4. In Lumen, presence is switched on, the Application ID is pasted, and you clicked **Save**.
+4. In Lumen, presence is switched on, the Application ID is pasted, and you closed Settings afterwards.
 5. Check from a friend's view. You often can't see your own activity.
 
 **The progress bar on Discord is wrong after skipping around in a song, or runs past the end on

@@ -7,18 +7,16 @@ Open it with **⚙** in the top-right corner.
 | **Appearance** | Theme chips, including the ✏️ on Custom for the [theme editor](Themes#the-theme-editor) | instantly |
 | | **Visualizer frame rate**: Full / 30 fps / 15 fps ([details](Visualizers#frame-rate-and-cpu-use)) | instantly |
 | **Listening stats** | Record listening on/off, and **Clear history** ([details](Listening-stats#privacy-and-clearing-history)) | instantly |
-| **Discord Rich Presence** | On/off and Application Client ID ([details](Discord-Rich-Presence)) | when you click **Save** |
-| **About** | Version, the build (git commit) and its date, and **Check for updates** | n/a |
+| **Discord Rich Presence** | On/off and Application Client ID ([details](Discord-Rich-Presence)) | when you close Settings |
+| **About** | Your version, and **Check for updates** | n/a |
 
-**Cancel** (or clicking outside the window) only throws away unsaved Discord changes. The rest
-has already been applied.
+Close Settings with **Done**, Esc, or by clicking outside it.
 
 ### Check for updates
 
 This compares your version number with the newest release on GitHub. Lumen doesn't update
 itself. If there's a newer version, the link takes you to its release page to download the
-installer (or pull and rebuild if you run from source). The build line under About still shows
-the exact commit your copy was built from, which is useful in bug reports.
+installer (or pull and rebuild if you run from source). Pre-releases (betas) are skipped.
 
 ## Where Lumen keeps things
 
@@ -38,7 +36,12 @@ Inside it:
 | What | Where |
 |---|---|
 | The library: songs, tags, embedded cover art, your edits, notes, playlists, custom album covers, listening history, folder list, Discord settings | `library.db` (plus `library.db-wal` and `library.db-shm` while Lumen is open) |
-| Look and feel: theme, custom theme, album-art tinting, visualizer choice/on-off/frame rate, Art/Video choice, volume | Chromium's local storage, under `Local Storage/` |
+| Look and feel: theme, custom theme, album-art tinting, visualizer choice/on-off/frame rate, Art/Video choice, volume | also `library.db` (the `uiPrefs` setting) |
+
+Versions before 1.0 kept the look-and-feel settings in a `Local Storage/` folder, and left a
+few other browser folders (`Cache`, `GPUCache` and so on) next to the library. 1.0 copies the
+settings over the first time it starts; after that you can delete everything in the folder
+except the `library.db` files.
 
 `library.db` includes a copy of every song's embedded cover art, so with a big library it can
 reach a few hundred MB. That's normal.

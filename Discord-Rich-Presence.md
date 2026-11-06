@@ -29,7 +29,7 @@ uploaded assets can take a few minutes to start showing.
 
 1. Open **⚙ Settings → Discord Rich Presence**.
 2. Flip the switch on and paste the Application ID into **Application Client ID**.
-3. Click **Save**. This one needs Save; Cancel throws the change away.
+3. Click **Done**. Lumen connects as soon as Settings closes.
 
 Play something and check your profile.
 
@@ -62,19 +62,10 @@ and reconnects by itself. It retries after 2 seconds, then a little less often, 
 than 15 seconds apart, so presence is back within about 15 seconds of Discord coming back. You
 don't need to restart either app. The same goes for opening Lumen before Discord.
 
-Closing Lumen's window clears your presence, because the music stops with it. (On macOS the app
-keeps running in the Dock after you close the window.)
-
-## Per-song cover art
-
-Lumen can look up each song's album cover online (through the iTunes Search API) and show that
-instead of the `lumen` picture. To do that it needs to sign in to your Discord application,
-which requires the app's **Client Secret**. The current Settings screen doesn't have a field
-for the secret, so in practice presence always uses your `lumen` asset. If per-song covers ever
-fail, Lumen falls back to the logo quietly; nothing breaks.
+Closing Lumen clears your presence, because the music stops with it.
 
 ## Privacy
 
 With presence on, the song title, artist and album you're playing are visible to anyone who can
-see your Discord activity. Turn it off in Settings (and Save) whenever you like. The presence
+see your Discord activity. Turn it off in Settings whenever you like. The presence
 clears straight away.

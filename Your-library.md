@@ -25,9 +25,8 @@ dot (hidden ones like `.Trash`) are skipped. So are folders Lumen doesn't have p
 | Video ([music videos](Music-videos)) | `.mp4` `.m4v` `.webm` `.mov` |
 
 Anything else (`.wma`, `.ape`, DSD, `.mkv` and so on) is ignored. Whether a file actually plays
-depends on the codec inside it. Lumen plays through Chromium, so the usual web codecs work: MP3,
-AAC, FLAC, Vorbis, Opus, PCM WAV/AIFF, and H.264/VP8/VP9/AV1 video. Something like an `.m4a`
-holding ALAC, or a `.mov` holding ProRes, gets indexed but may not play.
+depends on the codec inside it, but Lumen plays through [mpv](https://mpv.io), which handles
+nearly everything: MP3, AAC, ALAC, FLAC, Vorbis, Opus, WAV/AIFF, and any common video codec.
 
 ## How tags are read
 

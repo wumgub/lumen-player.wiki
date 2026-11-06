@@ -43,15 +43,14 @@ You can change:
 For each colour you can:
 
 - click the swatch for a colour picker
-- type any CSS colour in the box: `#ff3366`, `rgb(255 51 102)`, `rgba(…)`, `hotpink`…
-- click the 💧 **eyedropper** and pick a colour from anywhere on your screen
+- type a colour in the box: `#ff3366`, `#f36`, `rgb(255, 51, 102)` or `rgba(…)`
 
-**Font** has presets (System, Helvetica, Rounded, Serif, Monospace, Condensed), or you can type a
-CSS font stack such as `"Inter", sans-serif`. The font has to be installed on your computer.
+**Font** has presets (System, Helvetica, Rounded, Serif, Monospace, Condensed). The desktop app
+draws everything in your system's font, or Courier New for Monospace (that's how Retro looks);
+the other presets are kept in the theme and used by the [Android app](https://github.com/wumgub/lumen-android).
 
 A few things are worked out for you: text on accent-coloured buttons turns black or white
-depending on what's readable on your accent, and light or dark scrollbars follow your
-background colour.
+depending on what's readable on your accent.
 
 There's one Custom theme at a time. To keep several, export each one.
 
@@ -59,8 +58,8 @@ There's one Custom theme at a time. To keep several, export each one.
 
 At the bottom of the editor:
 
-- **Export** shows your theme as text. **Copy to clipboard**, or **Save .txt**.
-- **Import**: paste a theme or **Load .txt…**, then **Apply theme**. This replaces your Custom
+- **Export** shows your theme as text. **Copy** it, or **Save as file…**.
+- **Import**: paste a theme or **Open file…**, then **Apply**. This replaces your Custom
   theme.
 
 Exported themes look like this:

@@ -35,10 +35,10 @@ If the next song in the queue isn't a video, Lumen leaves the full-window view b
 
 ## Formats that work
 
-Lumen plays video through Chromium, so the picture needs to be **H.264, VP8, VP9 or AV1**, with
-**AAC, MP3, Opus or Vorbis** audio. That covers nearly every `.mp4` and `.webm` you'll find. A
-`.mov` with ProRes or HEVC video may play sound only, or not at all. If a video won't play,
-converting it to H.264/AAC `.mp4` fixes it:
+Lumen plays video through [mpv](https://mpv.io), which handles just about any codec: H.264,
+HEVC, VP8/VP9, AV1, ProRes and more, with hardware decoding where your computer has it. If a
+video still won't play, the file itself is usually damaged; converting it to H.264/AAC `.mp4`
+fixes it:
 
 ```bash
 ffmpeg -i input.mov -c:v libx264 -c:a aac output.mp4
