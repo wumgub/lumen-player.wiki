@@ -2,6 +2,34 @@ How Lumen is put together, for anyone who wants to change it. Setup steps (Node 
 compiler toolchain, the native-module workaround) are in the
 [main README](https://github.com/wumgub/lumen-player#build-it-yourself).
 
+## The native app (Rust)
+
+The desktop app is being rewritten as a native Rust app in `rust/`. It opens the
+same `library.db` as the Electron app, in place, so switching between them loses
+nothing. Everything below this section describes the Electron app in `src/`,
+which stays until the native one has been released for a while.
+
+| Crate | What it does |
+|---|---|
+| `rust/app` | The app: [egui](https://github.com/emilk/egui) on OpenGL via eframe. `ui/` holds one file per part of the window; `art.rs` decodes covers on a worker thread; `palette.rs` turns theme tokens into colours; `video.rs` draws mpv's video into a texture inside egui's paint pass. |
+| `rust/crates/lumen-core` | Port of `db.ts` and `scanner.ts` (rusqlite, lofty), plus search folding, the Stats maths and theme tokens. |
+| `rust/crates/lumen-playback` | Hand-written libmpv FFI, the player (gapless via a two-entry mpv playlist, repeat-one via `loop-file`), the queue rules from `PlayerContext.tsx`, and the analyzer: a second decoder (symphonia) around the playback position feeding an FFT that matches Web Audio's `AnalyserNode`. |
+| `rust/crates/lumen-discord` | Port of `discordIpc.ts` and `presence.ts`. |
+
+Run it with `cargo run --release` from `rust/` (needs libmpv; `brew install mpv` on
+macOS). `scripts/bundle-macos.sh` builds a self-contained `Lumen.app`.
+
+Testing without touching your own library or speakers: `--db <copy of library.db>`,
+`--ao null` (silent playback), `--play <title>`, `--seek <s>`, `--view
+songs|artists|albums|stats|album:<name>`, `--theme <id>`, `--open
+settings|queue|theme-menu|immersive|editor`, and `--screenshot <png> --frames <n>`
+to save a screenshot and quit. `cargo test` covers the database (including album
+cover rename rules and lock bits), the queue and shuffle history, a real mpv
+playing generated files, the analyzer, and Discord reconnecting after a restart.
+
+UI preferences that lived in localStorage (theme, visualizer, volume…) are stored
+as JSON under the `uiPrefs` key in the `settings` table.
+
 ## Stack
 
 - **Electron 33** with **electron-vite** for bundling and dev hot reload

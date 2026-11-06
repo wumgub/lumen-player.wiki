@@ -1,6 +1,11 @@
 This is the full manual for Lumen. The [main README](https://github.com/wumgub/lumen-player#readme) covers downloading and
 installing it. Everything else is here.
 
+> **Lumen is going native.** The desktop app is being rebuilt in Rust (no Electron
+> inside), and it works the same way: same library file, same features, same
+> themes. A few details differ, and they're noted on the relevant pages. The
+> Android app is native too now ([lumen-android](https://github.com/wumgub/lumen-android)).
+
 ## Using Lumen
 
 | Page | What's in it |
