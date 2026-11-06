@@ -103,9 +103,11 @@ Go down this list:
 repeat.**
 Fixed in 0.2.6. Presence is now re-sent after every seek and repeat-one loop.
 
-**It worked, then stopped after Discord restarted.**
-Lumen reconnects by itself within about a minute. On versions older than 0.2.4 it didn't, so
-update, or restart Lumen.
+**It only works if I quit Discord and Lumen and open them both again.**
+**Or: it worked, then stopped after Discord restarted.**
+Fixed in 0.2.6. Before that, Lumen often didn't notice Discord quitting or restarting, which
+Discord does by itself whenever it updates. Presence then stayed off until Lumen was restarted
+too. Now Lumen notices right away and reconnects within about 15 seconds of Discord coming back.
 
 **The picture next to my presence is blank.**
 Upload an image called exactly `lumen` under **Rich Presence → Art Assets** in the developer

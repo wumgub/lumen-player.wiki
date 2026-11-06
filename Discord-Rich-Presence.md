@@ -57,10 +57,13 @@ rate limits. When nothing is loaded, presence is cleared.
   detected activities with others**.
 - **You often can't see it on your own profile.** Ask a friend, or check from another account.
 
-If Discord is closed, restarted or updated while Lumen is running, Lumen notices and reconnects
-by itself. It first retries after 5 seconds, then waits a bit longer each time, up to once a
-minute. Presence is usually back within a few seconds of Discord coming back, without you doing
-anything.
+If Discord is closed, restarted or updated while Lumen is running, Lumen notices straight away
+and reconnects by itself. It retries after 2 seconds, then a little less often, but never more
+than 15 seconds apart, so presence is back within about 15 seconds of Discord coming back. You
+don't need to restart either app. The same goes for opening Lumen before Discord.
+
+Closing Lumen's window clears your presence, because the music stops with it. (On macOS the app
+keeps running in the Dock after you close the window.)
 
 ## Per-song cover art
 

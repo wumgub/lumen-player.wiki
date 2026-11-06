@@ -22,13 +22,19 @@ Press it again (within 3 seconds) to go to the song before.
 
 | Repeat | Shuffle off | Shuffle on |
 |---|---|---|
-| Off | Plays the next song in the queue. Stops after the last one. | Plays a random song from the queue |
-| All | Next song, and loops back to the top after the last one | Random song, forever |
+| Off | Plays the next song in the queue. Stops after the last one. | Plays a random song from the queue (or retraces songs you went back over, see below) |
+| All | Next song, and loops back to the top after the last one | Random song, forever (same) |
 | One | The current song repeats when it ends. Pressing **Next** still moves on. | Same |
 
 Shuffle picks a random song from the queue each time, never the one that just played. It's
 not a shuffled order that goes through each song once, so a song can come up again before
-others have played. **Previous** also picks a random song while shuffle is on.
+others have played.
+
+With shuffle on, **Previous** goes back to the song that actually played before this one, and
+pressing it again keeps going back through everything shuffle has played. Once there's nothing
+earlier, it restarts the current song. After going back, **Next** first replays those same
+songs going forward, like a browser's back and forward buttons, and only then picks new random
+ones. Turning shuffle off and on, or starting a different list, starts the history fresh.
 
 Shuffle and repeat reset to off when you restart Lumen.
 

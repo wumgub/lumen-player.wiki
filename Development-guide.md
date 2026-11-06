@@ -9,7 +9,7 @@ compiler toolchain, the native-module workaround) are in the
 - **better-sqlite3** for the library database (a native module, rebuilt against Electron's ABI
   on install)
 - **music-metadata** for reading tags, durations and embedded art
-- **@xhayper/discord-rpc** for Discord Rich Presence
+- A small built-in client for Discord's local RPC socket (`discordIpc.ts`), for Rich Presence
 - **electron-builder** for packaging
 
 ## Layout
@@ -20,7 +20,8 @@ src/
     index.ts         app lifecycle, window, custom protocols, every IPC handler
     db.ts            SQLite schema, migrations and all queries
     scanner.ts       recursive folder walk + tag parsing
-    presence.ts      Discord RPC connection, reconnect, activity
+    presence.ts      Discord presence: reconnect loop, update throttling, activity
+    discordIpc.ts    client for the Discord desktop app's local RPC socket
     coverart.ts      iTunes Search lookup for presence cover art
   preload/
     index.ts         contextBridge: exposes window.lumen to the renderer
@@ -182,14 +183,32 @@ each built-in theme in `themes.css`.
 
 ## Discord presence
 
-`PresenceManager` (`presence.ts`) connects lazily over the local Discord IPC socket. It sends a
-`LISTENING` activity with start/end timestamps, and clears it when there's no track. The
-renderer only calls `presence:set` on track, play-state and duration changes, and (debounced)
-after `seeked`. Never per second.
+`DiscordIpc` (`discordIpc.ts`) speaks the desktop app's socket protocol directly. Each packet is a
+little-endian u32 opcode (0 handshake, 1 frame, 2 close, 3 ping, 4 pong), a u32 length, then
+JSON. It looks for `discord-ipc-0`…`9` in `$XDG_RUNTIME_DIR` / `$TMPDIR` / `/tmp` (plus the
+Flatpak and Snap subfolders on Linux), or `\\?\pipe\discord-ipc-N` on Windows. It handshakes,
+waits for the `READY` dispatch, then matches replies to requests by nonce. It answers pings,
+and any close, error or Discord `CLOSE` frame ends the connection and fires `onClose` exactly
+once. Lumen used to use `@xhayper/discord-rpc`, but its transport bailed out of `close()` when
+the socket was already closed, so `disconnected` never fired when Discord quit and presence
+stayed dead until Lumen restarted.
 
-If the connection drops for a reason other than Lumen closing it (`intentionalClose`), or a
-connect attempt fails, `scheduleReconnect()` arms a single timer with exponential backoff from
-5 s to 60 s. A successful `ready` resets it.
+`PresenceManager` (`presence.ts`) sends a `LISTENING` activity (`SET_ACTIVITY` with
+`process.pid`), with start/end timestamps while playing, and clears it when there's no track.
+The renderer only calls `presence:set` on track, play-state and duration changes, and
+(debounced) after `seeked`. Never per second. Updates are debounced 250 ms and spaced at least
+2 s apart, always sending the latest state. A request with no reply in 10 s closes the
+connection; a Discord error is retried once after 5 s.
+
+When the connection is lost (`onClose` from the current connection; stale ones are ignored),
+or an attempt fails, `scheduleReconnect()` arms a single timer with exponential backoff from
+2 s to 15 s, reset on success. A handshake that gets no `READY` in 10 s is closed rather than
+left open. Successful connects always flush the pending activity, and the main process clears
+presence when the window closes.
+
+To test it without Discord, bundle `presence.ts` with esbuild and point it at a fake server: set
+`TMPDIR=.` and listen on a relative `discord-ipc-0` in the working directory (macOS caps
+unix-socket paths at 104 characters).
 
 Per-track cover art goes: iTunes Search lookup (`coverart.ts`) → RPC `AUTHORIZE` → OAuth token
 exchange with the client secret → `POST /applications/<id>/external-assets` → an `mp:external/…`
