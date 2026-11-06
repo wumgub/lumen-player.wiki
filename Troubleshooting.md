@@ -20,8 +20,8 @@ The release is Apple silicon only. Intel Macs need to
 
 **A song shows 0:00 for its length.**
 Some files just don't say how long they are (it happens with some `.m4a` files).
-The native app works out the real length the first time the song plays and
-remembers it; rescans don't reset it. The Electron version leaves these at 0:00.
+Lumen works out the real length the first time the song plays and remembers it;
+rescans don't reset it. (Versions before 1.0 left these at 0:00.)
 
 **Rescan library is greyed out.**
 There are no folders yet. Add one with the **＋** next to *Folders* first.
@@ -126,15 +126,16 @@ Update once and it'll compare against releases from then on.
 
 ## Running from source
 
-**`npm run dev` opens a blank window.**
-Usually the native database module didn't build for Electron. Look for `better-sqlite3` or
-`NODE_MODULE_VERSION` in the terminal and run `npm run rebuild`. On a Node newer than 20, use the
-[two-step install](https://github.com/wumgub/lumen-player#2-install-dependencies). DevTools (⌘⌥I / Ctrl+Shift+I) shows
-renderer errors.
+**The build fails with "library not found for -lmpv" (or `mpv.lib`).**
+libmpv isn't installed, or the linker can't see it. On macOS run `brew install mpv`; on
+Debian/Ubuntu `sudo apt install libmpv-dev`. On Windows, set `MPV_LIB_DIR` to the folder
+with `mpv.lib` and `libmpv-2.dll` in it (see the
+[README](https://github.com/wumgub/lumen-player#prerequisites)).
 
-**"Electron uninstall" error.**
-The Electron binary didn't unpack. The [README](https://github.com/wumgub/lumen-player#2-install-dependencies) has the
-manual fix.
+**It runs, but my whole library is there and I wanted to test something.**
+`cargo run` uses your real library. Pass `-- --db <copy of library.db>` to use a copy
+instead, and `--ao null` to keep it quiet. The
+[Development guide](Development-guide#running-and-testing) lists the other flags.
 
 ## Still stuck?
 
@@ -142,4 +143,4 @@ manual fix.
 - your OS and Lumen version (**⚙ Settings → About**)
 - what you did, what you expected, and what happened instead
 - if you can, the terminal output. Start Lumen from a terminal to see it: on macOS run
-  `/Applications/Lumen.app/Contents/MacOS/Lumen`
+  `/Applications/Lumen.app/Contents/MacOS/lumen`

@@ -30,8 +30,8 @@ Everything lives in one folder per user:
 | Windows | `%APPDATA%\Lumen` |
 | Linux | `~/.config/Lumen` |
 
-When running from source (`npm run dev`) the folder is called `lumen-player` instead, so a dev
-copy and an installed copy don't share a library.
+A copy built from source uses the same folder. Start it with `--db <file>` to give it a
+library of its own.
 
 Inside it:
 

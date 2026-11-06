@@ -1,291 +1,195 @@
-How Lumen is put together, for anyone who wants to change it. Setup steps (Node version,
-compiler toolchain, the native-module workaround) are in the
+How Lumen is put together, for anyone who wants to change it. Installing Rust and
+libmpv is covered in the
 [main README](https://github.com/wumgub/lumen-player#build-it-yourself).
 
-## The native app (Rust)
-
-The desktop app is being rewritten as a native Rust app in `rust/`. It opens the
-same `library.db` as the Electron app, in place, so switching between them loses
-nothing. Everything below this section describes the Electron app in `src/`,
-which stays until the native one has been released for a while.
-
-| Crate | What it does |
-|---|---|
-| `rust/app` | The app: [egui](https://github.com/emilk/egui) on OpenGL via eframe. `ui/` holds one file per part of the window; `art.rs` decodes covers on a worker thread; `palette.rs` turns theme tokens into colours; `video.rs` draws mpv's video into a texture inside egui's paint pass. |
-| `rust/crates/lumen-core` | Port of `db.ts` and `scanner.ts` (rusqlite, lofty), plus search folding, the Stats maths and theme tokens. |
-| `rust/crates/lumen-playback` | Hand-written libmpv FFI, the player (gapless via a two-entry mpv playlist, repeat-one via `loop-file`), the queue rules from `PlayerContext.tsx`, and the analyzer: a second decoder (symphonia) around the playback position feeding an FFT that matches Web Audio's `AnalyserNode`. |
-| `rust/crates/lumen-discord` | Port of `discordIpc.ts` and `presence.ts`. |
-
-Run it with `cargo run --release` from `rust/` (needs libmpv; `brew install mpv` on
-macOS). `scripts/bundle-macos.sh` builds a self-contained `Lumen.app`.
-
-Testing without touching your own library or speakers: `--db <copy of library.db>`,
-`--ao null` (silent playback), `--play <title>`, `--seek <s>`, `--view
-songs|artists|albums|stats|album:<name>`, `--theme <id>`, `--open
-settings|queue|theme-menu|immersive|editor`, and `--screenshot <png> --frames <n>`
-to save a screenshot and quit. `cargo test` covers the database (including album
-cover rename rules and lock bits), the queue and shuffle history, a real mpv
-playing generated files, the analyzer, and Discord reconnecting after a restart.
-
-UI preferences that lived in localStorage (theme, visualizer, volume…) are stored
-as JSON under the `uiPrefs` key in the `settings` table.
+Lumen is a native Rust app. Up to v0.2.5 it was an Electron + React app; that code is
+still in the git history if you want to see where something came from.
 
 ## Stack
 
-- **Electron 33** with **electron-vite** for bundling and dev hot reload
-- **React 18** and TypeScript for the UI, with plain CSS (no framework)
-- **better-sqlite3** for the library database (a native module, rebuilt against Electron's ABI
-  on install)
-- **music-metadata** for reading tags, durations and embedded art
-- A small built-in client for Discord's local RPC socket (`discordIpc.ts`), for Rich Presence
-- **electron-builder** for packaging
+- **[egui](https://github.com/emilk/egui)** through eframe, on OpenGL (glow), for the
+  whole interface
+- **libmpv** for playing audio and video, through a small hand-written FFI
+- **symphonia** + **realfft** for the visualizer's audio analysis
+- **rusqlite** (bundled SQLite) for the library, **lofty** for tags and art
+- **souvlaki** for media keys and the OS "Now Playing" widget, **rfd** for file pickers
+- **resvg** for the icons, which are SVGs drawn at whatever size they're needed
 
 ## Layout
 
 ```
-src/
-  main/              Electron main process (Node)
-    index.ts         app lifecycle, window, custom protocols, every IPC handler
-    db.ts            SQLite schema, migrations and all queries
-    scanner.ts       recursive folder walk + tag parsing
-    presence.ts      Discord presence: reconnect loop, update throttling, activity
-    discordIpc.ts    client for the Discord desktop app's local RPC socket
-    coverart.ts      iTunes Search lookup for presence cover art
-  preload/
-    index.ts         contextBridge: exposes window.lumen to the renderer
-  shared/
-    types.ts         types shared by main and renderer, plus the extension lists
-  renderer/
-    index.html
-    src/
-      App.tsx        shell: layout, keyboard shortcuts, immersive + video-fill overlays
-      audio/AudioEngine.ts       the single <video> element + Web Audio graph
-      context/PlayerContext.tsx  queue, transport, stats accrual, media session
-      context/ThemeContext.tsx   theme state, custom tokens, album-art palette extraction
-      theme/tokens.ts            editable tokens, base presets, theme import/export
-      visualizers/               bars, waveform, radial (+ shared types)
-      components/                everything else in the UI
-      styles/app.css, themes.css
-build/               icons and the Discord asset (used by electron-builder)
-scripts/screenshot/  README screenshot harness
-docs/screenshots/    the README images
+Cargo.toml             the workspace (the version number lives here)
+app/                   the `lumen` binary
+  src/main.rs          command-line flags, window setup
+  src/app.rs           LumenApp: state, the per-frame loop, shortcuts, media keys, presence
+  src/library.rs       what the library views show, sorting, the scan thread
+  src/art.rs           cover decoding on a worker thread, the Glass backdrop blur
+  src/palette.rs       theme tokens → colours, accent colours taken from album art
+  src/prefs.rs         UI preferences (and the one-time import from the Electron app)
+  src/fonts.rs         font loading (SF Pro's optical sizes on macOS)
+  src/video.rs         mpv's video drawn into a texture inside egui's paint pass
+  src/viz.rs           the three visualizers
+  src/ui/              one file per part of the window, plus widgets.rs and the icons
+  build.rs             puts the icon into the Windows .exe
+crates/
+  lumen-core/          the library: db.rs, scanner.rs, fold.rs, stats.rs, theme.rs
+  lumen-playback/      mpv/ (FFI), player.rs, queue.rs, analyzer.rs
+  lumen-discord/       Rich Presence over Discord's local socket
+packaging/             the Windows installer script and the Linux .desktop file
+scripts/bundle-macos.sh  builds a self-contained Lumen.app
+build/                 icons and the Discord asset
+docs/screenshots/      the README images
 ```
 
-## Process model
+## Running and testing
 
-The renderer has **no Node access** (`contextIsolation: true`, `nodeIntegration: false`). It
-talks to the main process only through `window.lumen`, defined in `src/preload/index.ts`. Each
-method there is a thin `ipcRenderer.invoke` onto a handler registered in `registerIpc()` in
-`src/main/index.ts`.
+```bash
+cargo run --release      # needs libmpv: `brew install mpv` on macOS
+cargo test --workspace   # the database, queue rules, a real mpv, the analyzer, Discord
+```
 
-To add a capability:
+`cargo run` opens your real library. To try things without touching it (or your
+speakers), the app takes a few flags:
 
-1. write the function in `db.ts` (or wherever it belongs) in main
-2. register an `ipcMain.handle('area:name', …)` in `registerIpc()`
-3. expose it in `src/preload/index.ts`
-4. add it to the mock in `scripts/screenshot/mock-preload.cjs`, or the screenshot harness
-   breaks (React crashes on the missing method and you get blank captures)
-
-### IPC channels
-
-| Area | Channels |
+| Flag | Does |
 |---|---|
-| Dialogs | `dialog:pickFolder` |
-| Library | `library:folders` `library:addFolder` `library:removeFolder` `library:scan` (+ `library:scanProgress` events to the renderer) `library:query` `library:artists` `library:albums` `library:stats` |
-| Tracks | `track:get` `track:reveal` |
-| Edits | `meta:renameTrack` `meta:renameArtist` `meta:renameAlbum` `meta:setTrackAlbum` `meta:setTrackNote` |
-| Albums | `album:reorder` `album:coverFromTrack` `album:coverCustom` `album:clearCover` `album:hasCover` |
-| Playlists | `playlist:list` `playlist:create` `playlist:delete` `playlist:rename` `playlist:reorder` `playlist:add` `playlist:remove` `playlist:tracks` |
-| Stats | `stats:recordPlay` `stats:recordPlaySync` (a synchronous `ipcMain.on`, used on unload) `stats:history` `stats:clear` |
-| Settings | `settings:get` `settings:set` (also reconfigures presence) |
-| Presence | `presence:set` |
-| App | `app:info` `app:checkForUpdate` |
+| `--db <file>` | use this database instead (point it at a *copy* of `library.db`) |
+| `--ao null` | play silently |
+| `--play <title>` / `--seek <seconds>` | start a song, and jump into it |
+| `--view songs\|artists\|albums\|stats\|album:<name>` | open on a view |
+| `--theme <id>` | start with a theme |
+| `--open settings\|queue\|theme-menu\|immersive\|editor` | open a panel |
+| `--screenshot <png> --frames <n>` | draw n frames, save a screenshot, quit |
 
-## Custom protocols
-
-The renderer never sees raw file paths for playback. Two privileged schemes are registered
-before the app is ready:
-
-- **`lumen-media://t/<trackId>`** streams the file with HTTP **Range** support, which seeking
-  needs. Out-of-bounds ranges (the media element probing past EOF) get a clean `416`. Before
-  0.2.3 those built a broken stream that left tracks stuck on their last frame.
-- **`lumen-art://t/<trackId>`** serves a track's embedded art (cached for a day).
-  **`lumen-art://album/<name>`** serves an album's resolved cover with `no-store`, because it
-  can change under the same URL. The renderer also remounts the `<img>` on a version bump.
+The screenshot flags are how the UI gets checked without clicking through it by hand.
 
 ## The database
 
-One SQLite file, `library.db`, in `app.getPath('userData')`, in WAL mode with foreign keys on.
-The schema is created in `initDb()`, and new columns are added by small `PRAGMA table_info`
-migrations underneath it. There's no migration framework; just add another
-`if (!cols.some(...)) ALTER TABLE ...`.
+One SQLite file, `library.db`, in the data folder (see
+[Settings and your data](Settings-and-your-data)), in WAL mode with foreign keys on. It's
+the same file and schema the Electron app used, which is why upgrading carries
+everything over. New columns are added by small `PRAGMA table_info` checks in
+`Library::open`; there's no migration framework.
 
 | Table | Holds |
 |---|---|
 | `tracks` | one row per file: `path` (unique), tags, `duration`, `hasArt`, `addedAt`, plus `locked`, `albumPos`, `note`, `isVideo` |
-| `art` | embedded art blobs, one per track |
-| `album_covers` | per-album cover overrides, keyed by album **name**: `source = 'track'` (points at another track) or `'custom'` (stores the image) |
-| `playlists` | `name`, `createdAt`, `position` (sidebar order) |
-| `playlist_tracks` | `(playlist_id, track_id)` primary key, `position` |
-| `folders` | scanned folder paths |
-| `settings` | key/value strings: `statsEnabled`, `discord*` |
-| `plays` | listening log: `track_id`, `played_at`, `seconds`, `counted` |
+| `art` | embedded art, one per track |
+| `album_covers` | per-album cover overrides, keyed by album **name**: `source = 'track'` (another track's art) or `'custom'` (the image itself) |
+| `playlists` / `playlist_tracks` | playlists and their order |
+| `folders` | the scanned folders |
+| `settings` | key/value strings: `statsEnabled`, `discord*`, and `uiPrefs` (JSON: theme, visualizer, volume…) |
+| `plays` | the listening log: `track_id`, `played_at`, `seconds`, `counted` |
 
 ### Edits and the lock bitmask
 
-User edits are written straight into `tracks` and protected by `locked`, a bitmask:
+Edits are written straight into `tracks` and protected by `locked`: `1` title, `2`
+artist / album artist, `4` album. A rescan keeps any locked field and refreshes the rest
+from the tags. `note` and `albumPos` are never written by the scanner. A rescan also
+never resets a duration to 0: some files don't say how long they are, so the player
+measures them the first time they play and saves that (`set_duration`).
 
-| Bit | Field |
-|---|---|
-| `1` | title |
-| `2` | artist / albumArtist |
-| `4` | album |
+### Grouping and search
 
-`upsertTrack()` keeps the stored value for any locked field and refreshes everything else from
-the tags. `note` and `albumPos` are never written by the scanner, so they don't need bits.
-
-### Grouping rules
-
-- "Effective artist" = `albumArtist` if non-empty, else `artist`. This is used by
-  `listArtists()`, the artist filter in `queryTracks()`, and `renameArtist()`.
-- Albums group on `album` alone, and empty albums are excluded from `listAlbums()`.
-- Search is `instr(fold(column), fold(term))` across title, artist, album and note. `fold()`
-  is a JS function registered on the connection (`foldText()`: NFKD, strip combining marks,
-  lower-case), because SQLite's own `LIKE`/`lower()` only fold ASCII. `instr` also means a typed
-  `%` or `_` is matched literally.
+- The "effective artist" is the album artist if there is one, else the artist.
+- Albums group by name; tracks with no album aren't listed as one.
+- Search matches title, artist, album and note through `fold()`, a SQL function
+  registered on the connection (NFKD, combining marks stripped, lower-cased), because
+  SQLite's own `LIKE` only folds ASCII. Typed `%` and `_` match literally.
 
 ### Scanning
 
-`scanFolders()` walks every folder (skipping dot-entries and unreadable directories), parses
-each file with music-metadata, and upserts it. Unparseable files are still indexed with
-filename-only data. Afterwards it prunes rows whose files no longer exist, keeping any path
-that still exists on disk even if it wasn't under a scanned folder. Pruning is skipped entirely
-when a scan finds zero files, so an unmounted drive can't wipe the library.
+`scanner::scan` walks every folder (skipping dot-files and anything unreadable), reads
+tags with lofty in parallel (rayon), and upserts in batches. Files lofty can't read are
+still added, named after the file. Then tracks whose files are gone are removed, except
+that a scan that finds no files at all removes nothing, so an unplugged drive can't
+empty the library.
 
 ## Playback
 
-`AudioEngine` owns **one `<video>` element** for everything (audio-only tracks just don't show
-it), wired into Web Audio as `MediaElementSource → Analyser (fft 2048) → Gain → destination`.
-The gain node is what allows volume up to 1.5. The graph is created lazily on the first
-`play()`, because an AudioContext needs a user gesture.
+`Player` (in `lumen-playback`) owns one mpv instance and runs its event loop on a
+thread. mpv's playlist holds at most two entries: what's playing and what's planned
+next, which is what makes playback gapless. Anything the user does (a new queue, ⏭,
+jumping in the queue) loads the song fresh and plans the next one again. Repeat-one is
+mpv's `loop-file`. Volume goes up to 150%; mpv's volume curve is cubic, so the slider
+value is converted with a cube root.
 
-The element is kept outside React. `VideoSurface` re-parents it into whichever container
-should show it. On unmount it moves the element into a hidden "park" div rather than removing
-it, because taking a playing media element out of the document pauses it. **Only one
-VideoSurface may be mounted at a time.** The Now Playing panel hides its own while the
-full-window video is open.
+`Queue` holds the order, shuffle and repeat rules, including shuffle's history (⏮
+goes back to what actually played, ⏭ after that goes forward again). It has its own
+tests.
 
-Auto-advance hangs off `ended`, which occasionally never fires. A watchdog arms on
-`timeupdate`/`waiting`/`stalled` near the end, and if playback is still parked within 0.5 s of the
-end 1.5 s later, it emits `ended` itself.
+Listening time for the stats only grows during forward playback, so pauses and seeks
+don't count. A listen of 5 s or more is saved; it counts as a play once it reaches half
+the song or 4 minutes, whichever is shorter.
 
-`PlayerContext` holds the queue, index, shuffle and repeat. It mirrors them into a ref so the
-engine callbacks (registered once) always see current state. It also accrues listening time
-for stats: forward progress under 2 s per tick counts, a jump back to near 0 banks the pass,
-and a listen is flushed on track change (or synchronously on `beforeunload`) if it's at least 5 s. It's `counted` once it reaches
-`min(duration / 2, 240 s)`. It also drives `navigator.mediaSession` for media keys and the OS
-widget.
+### Video
+
+mpv draws video through its OpenGL render API into a texture Lumen owns. `video.rs`
+registers that texture with egui once and queues a paint callback just before the
+image, so mpv renders inside egui's own paint pass with the GL context current. While
+no video is on screen Lumen sets `vid=no`, so mpv stops decoding it.
 
 ## Visualizers
 
-Each visualizer is a factory returning `{ id, label, draw(ctx, width, height, frame, colors, t), reset? }`
-(see `visualizers/types.ts`). `VisualizerHost` runs the `requestAnimationFrame` loop, handles
-DPR (capped at 2) and resizing, reads theme colours from CSS variables every 300 ms, and
-throttles (user cap while playing, 15 fps paused, 4 fps hidden). To add one, write a factory
-and add it to `VISUALIZER_FACTORIES`, `VISUALIZER_LIST` and `isVisualizerId` in
-`visualizers/index.ts`.
+mpv doesn't hand out the audio it plays, so `analyzer.rs` runs a second, lightweight
+decoder (symphonia) over the same file, keeping a little audio decoded around mpv's
+playback position. `Spectrum` turns it into the numbers Web Audio's `AnalyserNode`
+gave the Electron app (2048-point FFT, Blackman window, smoothing 0.8, −100 to −30 dB),
+so the visualizers in `viz.rs` draw the same way they always did.
 
-Setting `window.__lumenVizDemo = true` feeds a synthetic animated frame instead of real
-audio. The screenshot harness uses it.
+The app only redraws when it needs to: at the frame-rate cap while the visualizer is
+running, and a few times a second otherwise.
 
 ## Themes
 
-Built-in themes are CSS blocks on `:root[data-theme='…']` in `styles/themes.css`. The Custom
-theme sets the same variables inline on `<html>` from a token map (`theme/tokens.ts`), plus a
-few derived ones (`--accent-soft`, `--on-accent` for contrast, `color-scheme`). Glass reads
-`--dynamic-accent` / `--dynamic-accent-2`, which `ThemeContext` sets by sampling the current
-art at 48×48 and bucketing pixels by hue.
-
-To add a token: add it to `THEME_TOKENS` and every entry of `BASE_THEMES`, and define it in
-each built-in theme in `themes.css`.
+`lumen_core::theme` has the presets and the token list, and reads and writes the
+`{"lumenTheme":1,…}` text that the Android app shares. `palette.rs` turns tokens into
+colours. Glass and Blackout take their accents from the current cover
+(`extract_accents`), and Glass draws the cover blurred behind everything (`art.rs`).
 
 ## Discord presence
 
-`DiscordIpc` (`discordIpc.ts`) speaks the desktop app's socket protocol directly. Each packet is a
-little-endian u32 opcode (0 handshake, 1 frame, 2 close, 3 ping, 4 pong), a u32 length, then
-JSON. It looks for `discord-ipc-0`…`9` in `$XDG_RUNTIME_DIR` / `$TMPDIR` / `/tmp` (plus the
-Flatpak and Snap subfolders on Linux), or `\\?\pipe\discord-ipc-N` on Windows. It handshakes,
-waits for the `READY` dispatch, then matches replies to requests by nonce. It answers pings,
-and any close, error or Discord `CLOSE` frame ends the connection and fires `onClose` exactly
-once. Lumen used to use `@xhayper/discord-rpc`, but its transport bailed out of `close()` when
-the socket was already closed, so `disconnected` never fired when Discord quit and presence
-stayed dead until Lumen restarted.
+`lumen-discord` speaks the desktop Discord app's socket protocol directly: a
+little-endian u32 opcode (0 handshake, 1 frame, 2 close, 3 ping, 4 pong), a u32 length,
+then JSON. It looks for `discord-ipc-0`…`9` in `$XDG_RUNTIME_DIR` / `$TMPDIR` / `/tmp`
+(plus the Flatpak and Snap folders on Linux), or `\\?\pipe\discord-ipc-N` on Windows.
 
-`PresenceManager` (`presence.ts`) sends a `LISTENING` activity (`SET_ACTIVITY` with
-`process.pid`), with start/end timestamps while playing, and clears it when there's no track.
-The renderer only calls `presence:set` on track, play-state and duration changes, and
-(debounced) after `seeked`. Never per second. Updates are debounced 250 ms and spaced at least
-2 s apart, always sending the latest state. A request with no reply in 10 s closes the
-connection; a Discord error is retried once after 5 s.
+Everything runs on one thread. Updates are debounced 250 ms and sent at least 2 s
+apart, always with the latest state. If Discord goes away it reconnects with backoff
+from 2 to 15 s; a request with no answer in 10 s drops the connection, and a Discord
+error is retried after 5 s. The tests run it against a fake Discord, including one that
+quits and comes back.
 
-When the connection is lost (`onClose` from the current connection; stale ones are ignored),
-or an attempt fails, `scheduleReconnect()` arms a single timer with exponential backoff from
-2 s to 15 s, reset on success. A handshake that gets no `READY` in 10 s is closed rather than
-left open. Successful connects always flush the pending activity, and the main process clears
-presence when the window closes.
+## Coming from the Electron app
 
-To test it without Discord, bundle `presence.ts` with esbuild and point it at a fake server: set
-`TMPDIR=.` and listen on a relative `discord-ipc-0` in the working directory (macOS caps
-unix-socket paths at 104 characters).
+Users upgrading lose nothing:
 
-Per-track cover art goes: iTunes Search lookup (`coverart.ts`) → RPC `AUTHORIZE` → OAuth token
-exchange with the client secret → `POST /applications/<id>/external-assets` → an `mp:external/…`
-image key. Everything falls back to the `lumen` asset on failure. The settings UI doesn't
-currently expose `discordClientSecret`, so this path only runs if it's set in the DB.
-
-## Build stamping and update check
-
-`electron.vite.config.ts` bakes the short git SHA and build time into main as
-`__APP_COMMIT__` / `__APP_BUILD_DATE__`, which Settings → About shows. **Check for updates**
-compares `app.getVersion()` with the newest release's tag (`/releases/latest` on the GitHub API).
-
-## Scripts
-
-| Command | Does |
-|---|---|
-| `npm run dev` | Dev mode with hot reload (user data folder: `lumen-player`) |
-| `npm run build` | Bundle main, preload and renderer into `out/` |
-| `npm start` | Run the built bundle |
-| `npm run typecheck` | `tsc` over the node and web projects |
-| `npm run rebuild` | Rebuild native modules for Electron |
-| `npm run pack:mac` / `pack:win` / `pack:linux` | Build and package installers into `dist/` (current OS only) |
+- the library file is shared, so songs, edits, playlists, covers and stats are already there
+- on first launch `prefs.rs` reads the Electron app's localStorage (Chromium keeps it in
+  LevelDB, read here from a copy) for the theme, custom colours, visualizer, frame-rate
+  cap, volume and Art/Video choice
+- the Windows installer runs the Electron version's uninstaller first (silently), so
+  there's only one Lumen; the Linux `.deb` replaces the old `lumen-player` package; on a
+  Mac the new `Lumen.app` simply replaces the old one
 
 ## Releasing
 
-1. Bump the version in `package.json` and commit.
-2. Tag it `vX.Y.Z` and push the tag (`npm version patch && git push --follow-tags` does both).
-3. `.github/workflows/release.yml` builds on macOS (arm64), Windows and Linux in parallel. Each
-   job runs `electron-builder --publish always`, which uploads into a **draft** release for the
-   tag. A final `tidy-release` job deletes the `.blockmap` and `latest*.yml` auto-update files,
-   since nothing uses them.
-4. Open the draft on the Releases page, write the notes and publish it. Or:
-   `gh release edit vX.Y.Z --draft=false --latest --notes "…"`.
+1. Bump `version` in the root `Cargo.toml` and commit.
+2. Tag it and push the tag: `git tag v1.0.1 && git push origin v1.0.1`.
+3. `.github/workflows/native.yml` builds and tests on macOS (arm64), Windows and Linux,
+   then publishes a release with the `.dmg`, the `-Setup.exe`, the `.deb` and the
+   AppImage. A tag with a suffix (`v1.1.0-beta.1`) becomes a pre-release, which the
+   update check ignores.
 
-Builds aren't code-signed (`CSC_IDENTITY_AUTO_DISCOVERY=false`; macOS gets an ad-hoc signature),
-hence the first-launch prompts users see. Running the workflow by hand from the Actions tab
-packages everything without publishing, which is useful as a smoke test.
+Every push to `main` runs the same builds without publishing; the packages are kept as
+run artifacts, so that's an easy way to try a build on a machine you don't develop on.
 
-## Screenshots
+How each platform is packaged:
 
-The README images are captured from the real built renderer against fake data:
-
-```bash
-npm run build
-npx electron scripts/screenshot/capture.cjs
-```
-
-`capture.cjs` loads `out/renderer/index.html` in a hidden window with `mock-preload.cjs` as
-its preload. The mock is a fake `window.lumen` with a small Kino / Molchat Doma library. It also
-serves generated gradient SVGs for `lumen-art://`, turns on the visualizer demo mode, and
-writes `library.png`, `albums.png` and `album.png` into `docs/screenshots/`. To change what's
-shown, edit the `songs` list or the `shot(...)` calls.
+- **macOS**: `scripts/bundle-macos.sh` copies libmpv and everything it links into the app
+  with dylibbundler, and signs it ad hoc. Not notarised, hence the first-launch prompt.
+- **Windows**: libmpv comes from shinchiro's mpv dev builds. CI makes an MSVC import
+  library from the DLL's exports, then NSIS packages `lumen.exe` and `libmpv-2.dll`
+  (`packaging/windows/lumen.nsi`). It installs per user, no admin needed.
+- **Linux**: the `.deb` uses the system's libmpv; the AppImage carries its own, through
+  linuxdeploy.
