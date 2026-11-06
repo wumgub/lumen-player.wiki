@@ -18,8 +18,7 @@ The release is Apple silicon only. Intel Macs need to
 
 ## Library and scanning
 
-### A song shows 0:00 for its length
-
+**A song shows 0:00 for its length.**
 Some files just don't say how long they are (it happens with some `.m4a` files).
 The native app works out the real length the first time the song plays and
 remembers it; rescans don't reset it. The Electron version leaves these at 0:00.
