@@ -8,9 +8,25 @@ Open it with **⚙** in the top-right corner.
 | | **Visualizer frame rate**: Full / 30 fps / 15 fps ([details](Visualizers#frame-rate-and-cpu-use)) | instantly |
 | **Listening stats** | Record listening on/off, and **Clear history** ([details](Listening-stats#privacy-and-clearing-history)) | instantly |
 | **Discord Rich Presence** | On/off and Application Client ID ([details](Discord-Rich-Presence)) | when you close Settings |
+| **Debug overlay** | On/off ([details](#debug-overlay)) | instantly |
 | **About** | Your version, and **Check for updates** | n/a |
 
 Close Settings with **Done**, Esc, or by clicking outside it.
+
+### Debug overlay
+
+Shows how much CPU, GPU and memory Lumen is using, at the right end of the title bar (in the
+top-left corner during immersive mode or a full-window video). It updates once a second and
+counts everything Lumen does, playback included.
+
+- **CPU** is a percentage of one core, like Activity Monitor or `top`, so it can go above 100%
+  on a multi-core machine.
+- **GPU** is the share of the GPU's time spent on Lumen's drawing and video. On Windows it's
+  the busiest engine, like Task Manager; on Linux it needs a driver that reports per-app GPU
+  time (amdgpu, Intel, nouveau and most others do), otherwise it says n/a.
+- **MEM** is the memory figure your OS's own monitor shows for Lumen.
+
+It's off by default and costs nothing while off.
 
 ### Check for updates
 
