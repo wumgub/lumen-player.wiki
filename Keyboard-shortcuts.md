@@ -17,7 +17,7 @@ These don't fire while you're typing in a text box.
 |---|---|---|
 | Rename boxes, new playlist | **Enter** / **Esc** | Save / cancel |
 | Add to album | **Enter** | Add to the album name you typed (creates it if it's new) |
-| Note | **⌘ Enter** / **Ctrl Enter** | Save (plain Enter starts a new line) |
+| Edit song | **Enter** / **Esc** | Save / cancel (in the Note box, Enter starts a new line and **⌘ Enter** / **Ctrl Enter** saves) |
 | Any dialog | **Esc** | Close it |
 | Song menu | **Esc** | Close it |
 | Search box | **Esc** | Clear the search and close the box |

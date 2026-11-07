@@ -24,10 +24,8 @@ Every list of songs (all songs, an artist, an album, a folder, a playlist) works
   |---|---|
   | Play next | Puts it straight after the current song in the queue |
   | Add to queue | Puts it at the end of the queue |
-  | Rename song… | Changes the title Lumen shows ([Editing](Editing-your-library#renaming)) |
-  | Add note… / Edit note… | Attaches a searchable note ([below](#notes)) |
+  | Edit song… | Change this song's title, artist, album and [note](#notes) in one place ([Editing](Editing-your-library#editing-one-song)) |
   | Show file | Opens Finder / Explorer / your file manager at the file |
-  | Add to album… | Moves it onto an album, existing or new ([Editing](Editing-your-library#making-an-album)) |
   | Remove from album | Takes it off its album (only shown if it's on one) |
   | Remove from playlist | Only shown inside a playlist |
   | Add to playlist | Your playlists, one click to add |
@@ -91,6 +89,6 @@ artist and, more importantly, **search matches it**. That makes notes handy for:
 - translations, so you can search in your own language
 - anything else you want to find a song by: "the one from that film", "wedding", etc.
 
-Right-click a song → **Add note…**. Press **⌘ Enter** (Ctrl Enter on Windows/Linux) or click
-**Save**. Save it empty to remove the note. Notes live only in Lumen and are never written to the
+Right-click a song → **Edit song…** and type in the **Note** box, then click **Save** (or press
+**⌘ Enter**, Ctrl Enter on Windows/Linux). Clear the box to remove the note. Notes live only in Lumen and are never written to the
 file.

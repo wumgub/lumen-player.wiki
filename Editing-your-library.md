@@ -2,11 +2,29 @@ You can fix names, build albums and change covers without touching your files. *
 here only changes Lumen's own library**; the tags inside the music files stay as they were.
 Other apps won't see your changes, and your edits in Lumen won't be undone by the files.
 
+## Editing one song
+
+Right-click a song (or click its **⋯**) → **Edit song…**. One box has all of it:
+
+- **Title**
+- **Artist**: changes the artist of **this song only**. Handy for files that came without an
+  artist tag: they all start out as *Unknown Artist*, and renaming *Unknown Artist* in the
+  Artists view would rename every one of them at once. Clear the box to put it back to
+  *Unknown Artist*.
+- **Album**: type an album name. Albums you already have that match are listed underneath, to
+  pick instead of typing it out; a name that doesn't exist yet makes a new album. Clear the box
+  to take the song off its album.
+- **Note**: a searchable note ([more on notes](Browsing-and-search#notes))
+
+**Save** (or **Enter**, or **⌘ Enter** / Ctrl Enter while typing a note) keeps the changes;
+**Cancel** or **Esc** drops them. Only the fields you actually changed are saved, so the rest keep
+following the file's tags when you rescan.
+
 ## Renaming
 
 | Rename | How | Effect |
 |---|---|---|
-| A song | Right-click → **Rename song…** | Changes that one song's title |
+| A song | Right-click → **Edit song…** | Changes that one song's title (or its artist, album or note) |
 | An artist | Open the artist and click the ✏️ next to their name, or hover their card in *Artists* and click ✏️ | Changes the name on **every** song by them |
 | An album | Open the album and click the ✏️ next to its title, or hover its cover in *Albums* and click ✏️ | Changes the album name on **every** song on it |
 
@@ -28,7 +46,7 @@ Some things to know:
 Songs that came without an album tag (or with the wrong one) can be put on an album by hand.
 That album can be one that already exists or a brand-new one.
 
-**One song**: right-click it → **Add to album…**.
+**One song**: right-click it → **Edit song…** and type the album name in **Album**.
 
 **Several songs at once**:
 
