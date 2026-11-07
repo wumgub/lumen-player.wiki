@@ -34,5 +34,6 @@ Hover a playlist in the sidebar to see its buttons:
 ## Good to know
 
 - Playlists only live inside Lumen. There's no import or export of `.m3u` files.
-- If a song's file is moved or renamed, it drops out of every playlist after the next rescan
-  ([why](Your-library#moving-and-renaming-files)).
+- Moving a song's file around your folders keeps it in its playlists. If Lumen can't follow
+  the move, it drops out of every playlist after the next rescan
+  ([when that happens](Your-library#moving-and-renaming-files)).

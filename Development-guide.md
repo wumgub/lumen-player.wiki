@@ -113,7 +113,15 @@ measures them the first time they play and saves that (`set_duration`).
 
 `scanner::scan` walks every folder (skipping dot-files and anything unreadable), reads
 tags with lofty in parallel (rayon), and upserts in batches. Files lofty can't read are
-still added, named after the file. Then tracks whose files are gone are removed, except
+still added, named after the file.
+
+Before anything is written, `match_moves` pairs tracks whose file is gone with files the
+database hasn't seen: same file name (and length within a second, when both are known), or
+else same title and a known length. Ties go to the candidate sharing the most trailing
+folder names with the old path; a tie there is skipped. A pair just gets its `path`
+updated (`move_track`), so plays, playlist rows, art and edits stay attached to the id.
+
+Then tracks whose files are gone are removed, except
 that a scan that finds no files at all removes nothing, so an unplugged drive can't
 empty the library.
 

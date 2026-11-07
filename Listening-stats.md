@@ -37,6 +37,7 @@ Under **⚙ Settings → Listening stats**:
 
 ## Good to know
 
-- If a song is removed from the library (its file was deleted or moved and you rescanned), its
-  history goes with it.
+- If a song is removed from the library (its file was deleted, or moved somewhere Lumen
+  couldn't follow, and you rescanned), its history goes with it. Songs moved around inside
+  your folders keep theirs ([more](Your-library#moving-and-renaming-files)).
 - [Starting the library over](Settings-and-your-data#starting-over) clears stats too.

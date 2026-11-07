@@ -68,13 +68,15 @@ folder has been added.
 A rescan:
 
 1. **Finds every media file** in all your folders.
-2. **Adds new files** to the library.
-3. **Re-reads existing files**, picking up any tag or cover art changes, **except for fields
+2. **Recognises files you moved**, so they keep their history
+   ([more](#moving-and-renaming-files)).
+3. **Adds new files** to the library.
+4. **Re-reads existing files**, picking up any tag or cover art changes, **except for fields
    you've edited in Lumen**. Your renames and album assignments are locked, so the file's tags
    don't overwrite them ([details](Editing-your-library#what-survives-a-rescan)).
-4. **Removes songs whose files no longer exist** on disk.
+5. **Removes songs whose files no longer exist** on disk.
 
-There's a safety catch on step 4. If a scan finds *no files at all*, for example because a folder
+There's a safety catch on step 5. If a scan finds *no files at all*, for example because a folder
 is on an external drive that's unplugged, nothing is removed. A temporarily missing drive won't
 empty your library.
 
@@ -88,16 +90,26 @@ There's no "delete from library" button. Lumen mirrors what's on disk:
 
 ## Moving and renaming files
 
-Lumen tracks songs by their full file path. If you move or rename a file, the next rescan sees
-it as a brand-new song and removes the old entry. That means anything attached to the old entry
-is lost:
+Lumen tracks songs by their full file path, but since 1.0.1 a rescan notices when a song has
+just moved. If a file is gone from where it was and a file turns up somewhere else in your
+folders with the **same file name** (and the same length), Lumen treats it as the same song
+and updates its path. Everything attached to it comes along:
 
 - renames and album assignments made in Lumen
 - notes
 - playlist membership
 - play counts in [Stats](Listening-stats)
 
-Organise your files first and do your Lumen edits afterwards.
+So reorganising folders, or moving your whole music folder one level deeper, is fine.
+
+If you **renamed** the file as well, Lumen still matches it when the song's title and length
+are the same as before. When two files would fit equally well (two copies of `01 Intro.mp3`,
+say), it picks the one whose folders look most like the old ones, and if that's still a tie it
+leaves them alone, so they come in as new songs.
+
+What it can't follow: a file that was renamed *and* retitled, or one moved out of every folder
+Lumen scans. Those come back as new songs and the old entry is removed, with its history.
+Versions before 1.0.1 treated every moved file that way.
 
 ## Cloud folders (OneDrive, iCloud Drive, Dropbox…)
 

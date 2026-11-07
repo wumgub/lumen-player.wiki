@@ -114,9 +114,9 @@ Lumen remembers which fields you've changed and never overwrites them from the f
 Fields you haven't edited keep updating from the file. If you retag the genre or year in
 another app, the next rescan picks it up.
 
-**None of this survives the file being moved or renamed on disk.** Lumen tracks songs by their
-path, so a moved file comes back as a new song with its original tags
-([more](Your-library#moving-and-renaming-files)).
+Moving files around your folders is fine too: a rescan recognises a moved song and keeps its
+edits. A file that's renamed *and* retagged can't be followed, and comes back as a new song
+with its original tags ([more](Your-library#moving-and-renaming-files)).
 
 ## Undoing edits
 

@@ -73,9 +73,10 @@ the music is at the same paths as before, because songs are matched by their ful
 ## Moving to a new computer
 
 Copy the folder across as above. If your music ends up at a different path on the new machine
-(a different username, a different drive letter), the old entries won't match. On the first
-rescan, Lumen removes the old entries and re-adds the music as new songs, so edits, notes,
-playlists and stats tied to the old paths are lost. Keeping the same path avoids that.
+(a different username, a different drive letter), add the new folder and rescan. Lumen
+recognises the songs by file name and length and moves them over with their edits, notes,
+playlists and stats ([how](Your-library#moving-and-renaming-files)). Keeping the same path is
+still the safest.
 
 ## Starting over
 
