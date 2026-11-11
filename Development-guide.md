@@ -140,8 +140,9 @@ tests.
 
 **Balance volume.** `lumen_playback::loudness` measures a file's EBU R128 integrated
 loudness and sample peak: symphonia decodes and the `ebur128` crate measures, and anything
-symphonia can't decode (Opus, the odd MP3) goes through a silent, unthrottled second mpv
-with FFmpeg's `ebur128` filter instead. `app/src/balance.rs` runs that on one thread,
+symphonia can't decode (Opus, the odd MP3) is decoded by a second mpv with `ao=pcm` to
+a temporary WAV, which is then measured the same way. (Reading FFmpeg's `ebur128` filter
+results through `af-metadata` would be simpler, but it segfaults libmpv 0.37, Ubuntu's.) `app/src/balance.rs` runs that on one thread,
 songs about to play first, and stores the result on the track with the file's
 `size:mtime`, so only changed files are measured again. The player keeps a map of
 track id → gain (`loudness::gain`: to −16 LUFS, within ±12 dB, and never boosted past
