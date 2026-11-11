@@ -12,10 +12,9 @@ Click **More info → Run anyway**. You only need to do this once.
 Make it executable (`chmod +x Lumen-*.AppImage`) and install FUSE 2
 (`sudo apt install libfuse2` / `sudo pacman -S fuse2`).
 
-**Which Mac download do I want?**
-Apple menu → **About This Mac**. If it says **Chip: Apple M…**, get the `mac-arm64.dmg`;
-if it says **Processor: Intel…**, get the `mac-x64.dmg`. (Intel builds start with 1.0.1;
-1.0.0 was Apple silicon only.)
+**There's no Mac download for my Intel Mac.**
+The release is Apple silicon only. Intel Macs need to
+[build from source](https://github.com/wumgub/lumen-player#build-it-yourself).
 
 ## Library and scanning
 

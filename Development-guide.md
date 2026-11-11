@@ -196,9 +196,9 @@ Users upgrading lose nothing:
 
 1. Bump `version` in the root `Cargo.toml` and commit.
 2. Tag it and push the tag: `git tag v1.0.1 && git push origin v1.0.1`.
-3. `.github/workflows/native.yml` builds and tests on macOS (arm64 and Intel), Windows
-   and Linux, then publishes a release with the two `.dmg`s, the `-Setup.exe`, the `.deb`
-   and the AppImage. A tag with a suffix (`v1.1.0-beta.1`) becomes a pre-release, which the
+3. `.github/workflows/native.yml` builds and tests on macOS (arm64), Windows and Linux,
+   then publishes a release with the `.dmg`, the `-Setup.exe`, the `.deb` and the
+   AppImage. A tag with a suffix (`v1.1.0-beta.1`) becomes a pre-release, which the
    update check ignores.
 
 Every push to `main` runs the same builds without publishing; the packages are kept as
@@ -207,9 +207,7 @@ run artifacts, so that's an easy way to try a build on a machine you don't devel
 How each platform is packaged:
 
 - **macOS**: `scripts/bundle-macos.sh` copies libmpv and everything it links into the app
-  with dylibbundler, and signs it ad hoc. Each architecture builds on its own runner
-  (`macos-latest`, `macos-15-intel`) so Homebrew's libmpv matches; a universal app would
-  need both libmpvs merged. Not notarised, hence the first-launch prompt.
+  with dylibbundler, and signs it ad hoc. Not notarised, hence the first-launch prompt.
 - **Windows**: libmpv comes from shinchiro's mpv dev builds. CI makes an MSVC import
   library from the DLL's exports, then NSIS packages `lumen.exe` and `libmpv-2.dll`
   (`packaging/windows/lumen.nsi`). It installs per user, no admin needed.
