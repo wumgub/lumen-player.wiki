@@ -26,7 +26,7 @@ app/                   the `lumen` binary
   src/art.rs           cover decoding on a worker thread, the Glass backdrop blur
   src/palette.rs       theme tokens → colours, accent colours taken from album art
   src/prefs.rs         UI preferences (and the one-time import from the Electron app)
-  src/fonts.rs         font loading (SF Pro's optical sizes on macOS)
+  src/fonts.rs         font loading (SF Pro's optical sizes on macOS, a fallback for every script)
   src/video.rs         mpv's video drawn into a texture inside egui's paint pass
   src/viz.rs           the three visualizers
   src/ui/              one file per part of the window, plus widgets.rs and the icons

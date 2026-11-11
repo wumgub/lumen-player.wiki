@@ -2,7 +2,8 @@ The top of the Now Playing panel is a live visualizer that reacts to whatever's 
 
 ## The three styles
 
-Switch between them with the tabs at the bottom of the visualizer:
+Switch between them with the tabs at the bottom of the visualizer (in immersive mode, the round
+buttons by the exit button):
 
 | Visualizer | Looks like |
 |---|---|
@@ -21,9 +22,10 @@ drawn, which saves CPU and battery. Flip it back to turn it on. This is remember
 ## Immersive mode
 
 Click the **expand** icon in the visualizer's top-right corner, or press **f**, to blow the
-visualizer up to fill the whole window. Along the bottom you get the song title and artist,
-previous / play-pause / next, and the visualizer tabs. There's also the on/off switch in the
-corner. **Esc**, **f** again, or the collapse button takes you back.
+visualizer up to fill the whole window. Along the bottom you get the song title and artist and
+previous / play-pause / next. Top right, next to the collapse button, a small pill holds the
+on/off switch and a round button for each visualizer (bars, wave, radial). **Esc**, **f** again,
+or the collapse button takes you back.
 
 (If a [music video](Music-videos) is showing, **f** fills the window with the video instead.)
 

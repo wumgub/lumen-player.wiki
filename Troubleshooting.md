@@ -45,6 +45,11 @@ it download fully, then rescan ([more](Your-library#cloud-folders-onedrive-iclou
 The files have no tags. Fix them in a tag editor (Mp3tag, MusicBrainz Picard, Kid3…) and
 rescan, or edit them in Lumen ([Editing](Editing-your-library)).
 
+**Some names show up as empty boxes.**
+Lumen borrows fonts from your system for scripts other than Latin, Greek and Cyrillic. Macs and
+Windows come with fonts for nearly everything. On Linux, install the Noto fonts
+(`sudo apt install fonts-noto fonts-noto-cjk` on Debian/Ubuntu) and restart Lumen.
+
 **One album shows up as two.**
 The songs have slightly different album names (`Этажи` vs `Etazhi`, a trailing space, different
 capitals). Rename one to match the other exactly and they'll merge

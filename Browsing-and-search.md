@@ -5,7 +5,7 @@ The top of the sidebar switches between the main views:
 | View | Shows |
 |---|---|
 | **Songs** | Every song in your library |
-| **Artists** | A card for every artist (grouped by album artist when a song has one) with a song count. Click a card to see that artist's songs. |
+| **Artists** | A card for every artist (grouped by album artist when a song has one) with a song count. Click a card to see that artist's songs. The circle shows the artist's initials (`MD` for Molchat Doma), or for names in scripts without capital letters, like Japanese, Korean or Arabic, the first character (`米` for 米津玄師). |
 | **Albums** | A cover for every album. Click one to open it. Songs with no album aren't listed here. |
 | **Stats** | Your [listening stats](Listening-stats) |
 
@@ -76,9 +76,12 @@ Click the **magnifying glass** in the title bar and type. Search looks through e
 - Press **Esc** in the search box to clear it.
 - The box stays open while there's text in it, and shrinks back to the icon when it's empty.
 
-Matching ignores upper/lower case in any alphabet, and ignores accents and other marks, so
-`кино` finds `Кино`, `звезды` finds `Звёзды`, and `cafe` finds `Café`. For songs in a script
-you can't type at all, add a [note](#notes) with a romanised version.
+Matching ignores upper/lower case in any alphabet, and ignores accents on Latin, Greek and
+Cyrillic letters, so `кино` finds `Кино`, `звезды` finds `Звёзды`, and `cafe` finds `Café`.
+Other scripts match exactly as written, since their marks are part of the letter (`が` and `か`
+are different sounds), with one shortcut for Japanese: hiragana and katakana match each other, so
+`よねづ` finds `ヨネヅ`, and half-width kana match full-width. For songs in a script you can't
+type at all, add a [note](#notes) with a romanised version.
 
 ## Notes
 

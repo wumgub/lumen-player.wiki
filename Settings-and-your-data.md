@@ -16,7 +16,8 @@ Close Settings with **Done**, Esc, or by clicking outside it.
 ### Debug overlay
 
 Shows how much CPU, GPU and memory Lumen is using, at the right end of the title bar (in the
-top-left corner during immersive mode or a full-window video). It updates once a second and
+top-left corner during immersive mode or a full-window video, just right of the window
+buttons on a Mac). It updates once a second and
 counts everything Lumen does, playback included.
 
 - **CPU** is a percentage of one core, like Activity Monitor or `top`, so it can go above 100%
