@@ -9,6 +9,7 @@ Open it with **⚙** in the top-right corner.
 | **Balance volume** | On/off: play every song at about the same loudness ([details](Playback-and-the-queue#balance-volume)) | instantly |
 | **Listening stats** | Record listening on/off, and **Clear history** ([details](Listening-stats#privacy-and-clearing-history)) | instantly |
 | **Discord Rich Presence** | On/off and Application Client ID ([details](Discord-Rich-Presence)) | when you close Settings |
+| **Edit Metadata** | On/off, off to start with: also write your edits into the song files ([details](Editing-your-library#writing-edits-into-your-files)) | instantly |
 | **Debug overlay** | On/off ([details](#debug-overlay)) | instantly |
 | **About** | Your version, and **Check for updates** | n/a |
 

@@ -1,6 +1,8 @@
-You can fix names, build albums and change covers without touching your files. **Every edit
-here only changes Lumen's own library**; the tags inside the music files stay as they were.
-Other apps won't see your changes, and your edits in Lumen won't be undone by the files.
+You can fix names, build albums and change covers without touching your files. **Out of the
+box, every edit here only changes Lumen's own library**; the tags inside the music files stay
+as they were. Other apps won't see your changes, and your edits in Lumen won't be undone by the
+files. If you'd rather your edits go into the files too, turn on
+[Edit Metadata](#writing-edits-into-your-files).
 
 ## Editing one song
 
@@ -117,6 +119,38 @@ another app, the next rescan picks it up.
 Moving files around your folders is fine too: a rescan recognises a moved song and keeps its
 edits. A file that's renamed *and* retagged can't be followed, and comes back as a new song
 with its original tags ([more](Your-library#moving-and-renaming-files)).
+
+## Writing edits into your files
+
+**Settings → Edit Metadata** (off to start with) makes Lumen also write your edits into the
+songs' own tags, so Finder, other players, your phone and anything else you copy the files to
+see them too. While it's on:
+
+| Edit in Lumen | Written to the file |
+|---|---|
+| Song title, artist (Edit song…, or renaming an artist) | Title, artist and album artist |
+| Album (renaming it, adding songs to it, removing songs from it) | Album |
+| Album cover (Custom image… or Choose from a song…) | Embedded as the front cover of every song in the album |
+
+Things to know:
+
+- It only writes edits you make **after** turning it on. Older edits stay in Lumen only
+  until you touch that song or album again.
+- Notes, track order and playlists stay in Lumen; they have no place in a file's tags.
+- **Reset to default** on a cover can't take back a cover that was already written in.
+- An artist of *Unknown Artist* clears the artist tag rather than writing those words.
+- The music itself is never re-encoded: only the tags change, so the sound is bit-for-bit the
+  same and [Balance volume](Playback-and-the-queue#balance-volume) doesn't have to measure the
+  song again.
+- Lumen writes to a copy next to the file (a hidden `.name.lumen-tmp.mp3`) and swaps it in at
+  the end, so a crash or a full disk never leaves a half-written song.
+- Music videos are left alone.
+- If a file can't be written (read-only, or locked by Windows because it's playing), Lumen
+  keeps trying every 15 seconds for a few minutes, and **Settings → Edit Metadata** says which
+  file and why.
+
+Every format Lumen plays can be tagged this way (MP3, FLAC, M4A, Ogg, Opus, WAV, AIFF and
+more), and every kind of tag already in the file is updated, ID3v1 included.
 
 ## Undoing edits
 

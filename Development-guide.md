@@ -150,6 +150,17 @@ track id → gain (`loudness::gain`: to −16 LUFS, within ±12 dB, and never bo
 change, including the gapless `StartFile`. The Android app does the same with
 MediaCodec and its own R128 code (`playback/Loudness.kt`).
 
+**Edit Metadata.** Edits always go to the database first (and get their `locked` bit, as
+before). With the setting on, the UI also sends a target (some track ids, an album or an
+artist) to `app/src/metadata.rs`, a thread that re-reads each track and calls
+`lumen_core::tags::write`. That copies the file to a hidden `.name.lumen-tmp.ext` beside it,
+sets title / artist / album artist / album (and the album's chosen cover, if it has one) in
+every tag lofty finds, adding the format's primary tag if there's none, saves, and renames
+the copy over the original. Failures are retried every 15 s, up to 20 times. Because only the
+tags changed, the worker moves the track's `loudnessKey` to the file's new `size:mtime` so
+Balance volume doesn't measure it again. Never test this on your real files: copy some into a
+temp folder and point a copied `library.db` at them.
+
 Listening time for the stats only grows during forward playback, so pauses and seeks
 don't count. A listen of 5 s or more is saved; it counts as a play once it reaches half
 the song or 4 minutes, whichever is shorter.
