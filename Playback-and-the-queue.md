@@ -44,6 +44,26 @@ The slider goes past normal, up to **150%**, which helps with quiet recordings. 
 100% is a boost and can distort loud tracks. **Mute** sets the volume to 0. Clicking it again
 sets it back to 90%, not to where you were before. Your volume is remembered between sessions.
 
+### Balance volume
+
+Some songs are mastered much louder than others, so without help you end up turning the volume
+down for one song and back up for the next. **Balance volume** (in **⚙ Settings**, on by
+default) evens that out: every song plays at about the same loudness.
+
+- Lumen measures each song's average loudness once, in the background, and remembers it. On a
+  computer that takes well under a second a song, so a few hundred songs are done in a few
+  minutes. Settings shows how far it's got. Songs that haven't been measured yet play as they are.
+- Each song is then turned up or down by one fixed amount for the whole song, so its quiet and
+  loud parts keep the same contrast. It's not a compressor squashing the music.
+- Loud songs come down more often than quiet ones go up, because a quiet song can only be turned
+  up so far before it would distort. Lumen never turns a song up past that point, and never by
+  more than 12 dB either way. Overall things may sound a little quieter than before, so you might
+  want the volume slider a bit higher.
+- If you replace or edit a file, it gets measured again.
+- The volume slider still works as normal on top.
+
+The Android app has the same setting, under **Settings → Playback**.
+
 ## The queue
 
 The queue is the list of songs Lumen is working through.

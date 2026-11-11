@@ -85,7 +85,7 @@ everything over. New columns are added by small `PRAGMA table_info` checks in
 
 | Table | Holds |
 |---|---|
-| `tracks` | one row per file: `path` (unique), tags, `duration`, `hasArt`, `addedAt`, plus `locked`, `albumPos`, `note`, `isVideo` |
+| `tracks` | one row per file: `path` (unique), tags, `duration`, `hasArt`, `addedAt`, plus `locked`, `albumPos`, `note`, `isVideo`, and Balance volume's `loudness` (LUFS), `peak` and `loudnessKey` (the file's `size:mtime` when measured) |
 | `art` | embedded art, one per track |
 | `album_covers` | per-album cover overrides, keyed by album **name**: `source = 'track'` (another track's art) or `'custom'` (the image itself) |
 | `playlists` / `playlist_tracks` | playlists and their order |
@@ -137,6 +137,17 @@ value is converted with a cube root.
 `Queue` holds the order, shuffle and repeat rules, including shuffle's history (⏮
 goes back to what actually played, ⏭ after that goes forward again). It has its own
 tests.
+
+**Balance volume.** `lumen_playback::loudness` measures a file's EBU R128 integrated
+loudness and sample peak: symphonia decodes and the `ebur128` crate measures, and anything
+symphonia can't decode (Opus, the odd MP3) goes through a silent, unthrottled second mpv
+with FFmpeg's `ebur128` filter instead. `app/src/balance.rs` runs that on one thread,
+songs about to play first, and stores the result on the track with the file's
+`size:mtime`, so only changed files are measured again. The player keeps a map of
+track id → gain (`loudness::gain`: to −16 LUFS, within ±12 dB, and never boosted past
+−1 dBFS peak) and folds the current song's gain into mpv's `volume` on every song
+change, including the gapless `StartFile`. The Android app does the same with
+MediaCodec and its own R128 code (`playback/Loudness.kt`).
 
 Listening time for the stats only grows during forward playback, so pauses and seeks
 don't count. A listen of 5 s or more is saved; it counts as a play once it reaches half

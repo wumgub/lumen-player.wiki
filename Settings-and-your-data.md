@@ -6,6 +6,7 @@ Open it with **⚙** in the top-right corner.
 |---|---|---|
 | **Appearance** | Theme chips, including the ✏️ on Custom for the [theme editor](Themes#the-theme-editor) | instantly |
 | | **Visualizer frame rate**: Full / 30 fps / 15 fps ([details](Visualizers#frame-rate-and-cpu-use)) | instantly |
+| **Balance volume** | On/off: play every song at about the same loudness ([details](Playback-and-the-queue#balance-volume)) | instantly |
 | **Listening stats** | Record listening on/off, and **Clear history** ([details](Listening-stats#privacy-and-clearing-history)) | instantly |
 | **Discord Rich Presence** | On/off and Application Client ID ([details](Discord-Rich-Presence)) | when you close Settings |
 | **Debug overlay** | On/off ([details](#debug-overlay)) | instantly |
