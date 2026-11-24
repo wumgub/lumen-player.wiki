@@ -2,7 +2,9 @@
 
 Along the bottom of the window, from left to right:
 
-- **What's playing**: art, title, and "artist — album".
+- **What's playing**: art, title, and "artist — album". Click the title or the album to open
+  the song's album, or the artist to open their page. They underline when you point at them.
+  (A song with no album has a plain title.)
 - **⤨ Shuffle** (lit when on)
 - **⏮ Previous**
 - **⏯ Play / Pause**

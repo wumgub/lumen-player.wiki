@@ -43,7 +43,8 @@ of every file. Later rescans are quicker but still re-read every file (see
   **Rescan library** button. Underneath that is a count of songs and artists.
 - **Main area**: whatever view you've picked.
 - **Now Playing panel** (right): the visualizer on top, then the current song's cover (or its
-  video), title, artist and album.
+  video), title, artist and album. Click the title or album to open the album, and the artist
+  to open their page; the transport bar's names work the same way.
 - **Transport bar** (bottom): what's playing, the playback buttons, the seek bar, the queue
   button, mute and volume.
 
