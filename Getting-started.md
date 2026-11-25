@@ -44,7 +44,8 @@ of every file. Later rescans are quicker but still re-read every file (see
 - **Main area**: whatever view you've picked.
 - **Now Playing panel** (right): the visualizer on top, then the current song's cover (or its
   video), title, artist and album. Click the title or album to open the album, and the artist
-  to open their page; the transport bar's names work the same way.
+  to open their page; the transport bar's names work the same way. Drag across any of them to
+  select and copy the text.
 - **Transport bar** (bottom): what's playing, the playback buttons, the seek bar, the queue
   button, mute and volume.
 

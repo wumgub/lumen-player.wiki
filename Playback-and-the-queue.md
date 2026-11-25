@@ -4,7 +4,10 @@ Along the bottom of the window, from left to right:
 
 - **What's playing**: art, title, and "artist — album". Click the title or the album to open
   the song's album, or the artist to open their page. They underline when you point at them.
-  (A song with no album has a plain title.)
+  (A song with no album has a plain title.) You can also select and copy any of it: drag across
+  the text (or double-click a word, triple-click a line) and press **⌘C** (Ctrl+C). A drag
+  doesn't count as a click, so it won't take you anywhere. A name that's cut off shows in full
+  when you point at it.
 - **⤨ Shuffle** (lit when on)
 - **⏮ Previous**
 - **⏯ Play / Pause**
