@@ -234,5 +234,26 @@ How each platform is packaged:
 - **Windows**: libmpv comes from shinchiro's mpv dev builds. CI makes an MSVC import
   library from the DLL's exports, then NSIS packages `lumen.exe` and `libmpv-2.dll`
   (`packaging/windows/lumen.nsi`). It installs per user, no admin needed.
-- **Linux**: the `.deb` uses the system's libmpv; the AppImage carries its own, through
-  linuxdeploy.
+- **Linux**: built inside a `debian:12` container, so the binary only needs Debian 12's
+  glibc and runs on Debian 12 and 13, Ubuntu 24.04 and newer, and Mint. The `.deb` uses
+  the system's libmpv, and its `Depends:` line comes from `dpkg-shlibdeps`, which gets the
+  package names right on both sides of Debian's t64 rename. The AppImage carries its own
+  libmpv, through linuxdeploy.
+
+### The apt repository
+
+The `.deb` installs `/usr/share/keyrings/lumen-archive-keyring.gpg` and
+`/etc/apt/sources.list.d/lumen.sources` (both in `packaging/linux/`), which point apt
+at `https://wumgub.github.io/lumen-player/apt`. After a stable release,
+`.github/workflows/apt-repo.yml`:
+
+1. Downloads the `.deb` from the newest three stable releases.
+2. Writes the index with `apt-ftparchive`.
+3. Signs it with the key in the `APT_SIGNING_KEY` secret.
+4. Deploys it to GitHub Pages.
+5. Installs Lumen from the live repository in Debian 12, Debian 13 and Ubuntu 24.04
+   containers, and checks that the binary finds all its libraries.
+
+To rebuild the repository without a release, run the workflow by hand from the Actions
+tab. The private key's backup lives outside the repo; if it's ever lost, a new key means
+everyone has to install the next `.deb` by hand once.

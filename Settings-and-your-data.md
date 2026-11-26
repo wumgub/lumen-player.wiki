@@ -37,6 +37,11 @@ This compares your version number with the newest release on GitHub. Lumen doesn
 itself. If there's a newer version, the link takes you to its release page to download the
 installer (or pull and rebuild if you run from source). Pre-releases (betas) are skipped.
 
+On Debian, Ubuntu and Mint, if you installed the `.deb`, there's nothing to download: it
+set up Lumen's apt repository, so the new version comes with your other updates in
+Software Updater or `sudo apt update && sudo apt upgrade`. Lumen says so instead of
+showing the link.
+
 ## Where Lumen keeps things
 
 Everything lives in one folder per user:

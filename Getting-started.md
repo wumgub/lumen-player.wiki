@@ -3,6 +3,11 @@ If you haven't installed Lumen yet, grab it from the
 [main README](https://github.com/wumgub/lumen-player#install) walks through the one-time "unknown developer" prompt on
 each platform.
 
+On Debian, Ubuntu or Mint, the `.deb` is the one to get: after installing it once, updates
+come through apt with everything else. You can also add the repository first and install
+with `sudo apt install lumen`; the three lines are in the
+[README](https://github.com/wumgub/lumen-player#install).
+
 ## First launch
 
 Lumen opens with an empty library. To fill it:
