@@ -7,7 +7,8 @@ Along the bottom of the window, from left to right:
   (A song with no album has a plain title.) You can also select and copy any of it: drag across
   the text (or double-click a word, triple-click a line) and press **⌘C** (Ctrl+C). A drag
   doesn't count as a click, so it won't take you anywhere. A name that's cut off shows in full
-  when you point at it.
+  when you point at it. Right-click the title for a short menu: **Copy** copies the song's
+  title, and the playlists below it add the song to one.
 - **⤨ Shuffle** (lit when on)
 - **⏮ Previous**
 - **⏯ Play / Pause**

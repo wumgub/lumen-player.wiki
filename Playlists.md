@@ -9,6 +9,8 @@ example each time; ignore it or steal it.
 
 - **One song**: right-click it (or click **⋯**). The bottom of the menu lists your playlists, so
   click one.
+- **The song that's playing**: right-click its title in the bar at the bottom and pick a
+  playlist.
 - **Several songs**: click **Edit** at the top of any list, tick the songs, then **Add to
   playlist…** in the bar at the bottom.
 

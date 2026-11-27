@@ -28,6 +28,7 @@ These don't fire while you're typing in a text box.
 |---|---|
 | Click a song | Play it, queuing up the rest of that list |
 | Right-click a song | Song menu |
+| Right-click the playing song's title | Copy, or add it to a playlist |
 | Double-click the video | Fill the window / go back |
 | Drag a playlist in the sidebar | Reorder playlists |
 | Drag a song (album, in Edit mode) | Reorder the album |
