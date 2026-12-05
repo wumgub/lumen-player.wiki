@@ -14,6 +14,11 @@ buttons by the exit button):
 Colours come from your [theme](Themes). The Glass theme tints them from the current song's
 album art. Your pick is remembered.
 
+On Android, the style is picked in **Settings → Visualizer → Style**, which shows all three
+side by side, moving. While music plays they follow it; otherwise they play a made-up beat so
+you can see what each looks like. Now Playing keeps just the visualizer itself (tap it for
+full screen), and its **Cover | Visualizer** switch.
+
 ## Turning it off
 
 The small **switch in the top-left corner** of the visualizer turns it off completely. Nothing is

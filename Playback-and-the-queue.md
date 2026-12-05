@@ -16,6 +16,7 @@ Along the bottom of the window, from left to right:
 - **↻ Repeat**: click to cycle **off → all → one**. It's lit for *all* and shows a little "1" for
   *one*.
 - **The seek bar**, with elapsed time and length. Drag or click it to jump.
+- **☾ Sleep timer**, lit while one is running ([details](#sleep-timer))
 - **☰ Queue**, with a badge showing how many songs are up next
 - **🔊 Mute** and the **volume slider**
 
@@ -70,6 +71,28 @@ default) evens that out: every song plays at about the same loudness.
 
 The Android app has the same setting, under **Settings → Playback**.
 
+## Sleep timer
+
+The sleep timer pauses the music after a while, for falling asleep to an album. Click the
+**☾** moon in the transport bar and pick **15 minutes**, **30 minutes** or **1 hour**, or type
+your own length in the box and press **Start** (or Enter). The box takes plain minutes (`45`)
+or hours and minutes (`1h30`, `1:30`, `1.5h`).
+
+- While it runs, the moon is lit, and pointing at it (or opening it again) shows how long is
+  left. Picking a different length starts it again from now.
+- Over the last 15 seconds the music fades out slowly, then pauses. Your volume is put back
+  straight after, so the next time you press play it's at the normal level.
+- It counts real time, whether or not anything is playing, like a phone's timer. If you pause
+  yourself before it runs out, it simply ends without doing anything.
+- **Turn off** at the bottom of the menu cancels it (and puts the volume back if it was already
+  fading).
+- It isn't saved: quitting Lumen cancels it.
+
+On Android it's in Now Playing's **⋮** menu → **Sleep timer…**, with the same three choices
+and a **Custom** box. While it runs, "Pauses in 12:34" shows under the top bar; tap it to
+change or turn off the timer. It keeps going with the screen off or the app in the
+background.
+
 ## The queue
 
 The queue is the list of songs Lumen is working through.
@@ -90,6 +113,10 @@ Click **☰** in the transport bar to open the queue panel:
 
 Click outside the panel to close it. The queue isn't saved, so it starts empty each time you
 open Lumen.
+
+On Android, the queue is in Now Playing's **⋮** menu (top right), alongside **Sleep timer…**,
+**Add to playlist**, **Edit song…**, **Show in album** and **Show artist** for the song that's
+playing.
 
 ## Media keys and the OS
 

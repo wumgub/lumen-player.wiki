@@ -31,6 +31,11 @@ counts everything Lumen does, playback included.
 
 It's off by default and costs nothing while off.
 
+The Android app has one too, at the bottom of **Settings → About**. It shows **CPU** (again a
+percentage of one core) and **MEM** (the memory Android counts against Lumen) in a small pill
+just under the status bar, over every screen. Playback runs inside the app, so decoding and the
+visualizer are included. Phones don't report per-app GPU use, so there's no GPU figure.
+
 ### Check for updates
 
 This compares your version number with the newest release on GitHub. Lumen doesn't update

@@ -15,7 +15,7 @@ installing it. Everything else is here.
 | [Browsing and search](Browsing-and-search) | Songs / Artists / Albums / Folders views, sorting, search, notes |
 | [Editing your library](Editing-your-library) | Renaming, making albums, track order, album covers, and what survives a rescan |
 | [Playlists](Playlists) | Creating, filling, reordering and deleting playlists |
-| [Playback and the queue](Playback-and-the-queue) | Transport controls, shuffle/repeat, the queue, volume boost, media keys |
+| [Playback and the queue](Playback-and-the-queue) | Transport controls, shuffle/repeat, the queue, volume boost, the sleep timer, media keys |
 | [Music videos](Music-videos) | Video tracks, the Art / Video toggle, filling the window |
 | [Visualizers](Visualizers) | The three visualizers, immersive mode, frame-rate cap |
 | [Themes](Themes) | Built-in themes, album-art tinting, the theme editor, sharing themes |

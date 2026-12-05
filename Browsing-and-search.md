@@ -95,3 +95,14 @@ artist and, more importantly, **search matches it**. That makes notes handy for:
 Right-click a song → **Edit song…** and type in the **Note** box, then click **Save** (or press
 **⌘ Enter**, Ctrl Enter on Windows/Linux). Clear the box to remove the note. Notes live only in Lumen and are never written to the
 file.
+
+## On Android
+
+After you play something and open Now Playing, going back drops you where you were, with the
+list moved to the song that's playing now (a couple of songs above it stay in view). If it's
+already on screen, the list stays put. That works in All Songs, an album, an artist, a playlist
+and search results. **Show in album** and **Show artist** in Now Playing's **⋮** menu land on
+the song the same way.
+
+Once you're a little way down any song list, a round **↑** button appears at the bottom.
+Tap it to jump back to the top.

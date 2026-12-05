@@ -58,7 +58,8 @@ speakers), the app takes a few flags:
 | `--play <title>` / `--seek <seconds>` | start a song, and jump into it |
 | `--view songs\|artists\|albums\|stats\|album:<name>` | open on a view |
 | `--theme <id>` | start with a theme |
-| `--open settings\|queue\|theme-menu\|immersive\|editor` | open a panel |
+| `--open settings\|queue\|theme-menu\|immersive\|editor\|sleep` | open a panel |
+| `--sleep <minutes>` | start the sleep timer (fractions work, so `--sleep 0.2` pauses after 12 s) |
 | `--screenshot <png> --frames <n>` | draw n frames, save a screenshot, quit |
 
 The screenshot flags are how the UI gets checked without clicking through it by hand.
