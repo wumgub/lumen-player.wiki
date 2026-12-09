@@ -48,3 +48,15 @@ Lumen also slows it down automatically, whatever the setting:
 | Paused | 15 |
 | Window hidden or minimised | 4 |
 | Switched off | 0 |
+
+### On Android
+
+The Android app runs at **30 fps** by default. You can pick 60, 30 or 15 in **Settings →
+Visualizer → Frame rate**. **Glow** in the same section turns off the soft blurred light
+behind the visualizer (Android 12 and newer). The visualizer looks flatter without it, but it
+uses a lot less battery.
+
+It only works while you can see it. The visualizer stops completely when the queue, the full
+screen visualizer or Settings covers Now Playing, when you go back to your library, and for
+Settings' previews once you scroll past them. When the music is paused, it stops redrawing as
+soon as the bars have fallen.
