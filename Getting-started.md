@@ -56,6 +56,21 @@ of every file. Later rescans are quicker but still re-read every file (see
 
 The window can't be made smaller than 900 × 600.
 
+## On Android
+
+The Android app lives in its own repo,
+[lumen-android](https://github.com/wumgub/lumen-android). The easiest way to get it
+is [Obtainium](https://github.com/ImranR98/Obtainium), which installs it from the
+GitHub releases and tells you when there's an update: tap **Add App**, paste
+`https://github.com/wumgub/lumen-android`, and you're done. Turn on **Include
+prereleases** for that app if you want the betas too.
+
+You can also download `Lumen-*.apk` from the
+[releases page](https://github.com/wumgub/lumen-android/releases/latest) and install
+it by hand. Updates install over the top. If you're coming from 0.4.5 or older,
+uninstall it once first: those builds were each signed with a different key, so
+Android says the package "conflicts with an existing package".
+
 ## Next steps
 
 - Tags missing or wrong? See [Editing your library](Editing-your-library).
